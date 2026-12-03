@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Mevalarni tut — O'yin</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 50%, #00c9a7 100%);
+    background-attachment: fixed;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  /* Yuqori panel: Bosh sahifaga qaytish va sarlavha */
+  .game-top-bar {
+    width: min(95vw, 480px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    gap: 12px;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    white-space: nowrap;
+  }
+
+  .back-btn:hover {
+    background: #ffffff;
+    color: #6a11cb;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+
+  h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  #oyin {
+    position: relative;
+    width: min(95vw, 480px);
+    height: min(72vh, 600px);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 55px rgba(0, 0, 0, 0.35);
+  }
+
+  #maydon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#87ceeb, #e0f7ff);
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    touch-action: none; /* telefonda sahifa surilib ketmasin */
+  }
+
+  /* "O‘yin tugadi" oynasi */
+  #tugadi {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 20, 45, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+    padding: 24px;
+  }
+  #tugadi h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ff5e8a;
+    text-shadow: 0 4px 12px rgba(255, 94, 138, 0.4);
+  }
+  #yakuniyBall {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  #qaytadan {
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 13px 32px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(106, 17, 203, 0.45);
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  #qaytadan:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(106, 17, 203, 0.6);
+  }
+  #qaytadan:active { transform: scale(0.96); }
+  .modal-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .modal-home-btn {
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 13px 26px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+  }
+  .modal-home-btn:hover {
+    background: #ffffff;
+    color: #1e1e2f;
+    transform: translateY(-2px);
+  }
+  .yashirin { display: none !important; }
+
+  .yordam {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    text-align: center;
+    padding: 0 12px;
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 1.1rem; }
+    .back-btn { font-size: 0.82rem; padding: 7px 14px; }
+    .yordam { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Yuqori qism: Bosh sahifaga havola va sarlavha -->
+<header class="game-top-bar">
+  <a href="../index.html" class="back-btn">← Bosh sahifaga</a>
+  <h1>🍎 Mevalarni tut</h1>
+</header>
+
+<div id="oyin">
+  <canvas id="maydon"></canvas>
+  <div id="tugadi" class="yashirin">
+    <h2>O‘yin tugadi</h2>
+    <div id="yakuniyBall">Ballingiz: 0</div>
+    <div class="modal-buttons">
+      <button id="qaytadan">🔄 Qaytadan o‘ynash</button>
+      <a href="../index.html" class="modal-home-btn">🏠 Bosh sahifa</a>
+    </div>
+  </div>
+</div>
+
+<p class="yordam">
+  Kompyuterda: ⬅️ ➡️ strelkalar &nbsp;|&nbsp; Telefonda: barmoq bilan suring<br>
+  🍎🍌🍇 Mevalarni tuting, 💣 bombani tutmang!
+</p>
+
+<script>
+  const canvas = document.getElementById("maydon");
+  const ctx = canvas.getContext("2d");
+  const tugadiOyna = document.getElementById("tugadi");
+  const yakuniyBall = document.getElementById("yakuniyBall");
+  const qaytadanTugma = document.getElementById("qaytadan");
+
+  let W, H;
+  let birinchiMarta = true;
+
+  // O‘yin holati
+  let ball = 0;
+  let jon = 3;
+  let oyinTugadi = false;
+  let savatdagi = [];     // savatga tushgan mevalar ro'yxati: ["olma", "banan", ...]
+  let portlash = null;    // bomba portlaganda: { x, y, vaqt }
+  let qizilChaqnash = 0;  // meva yerga tushganda ekran qizarib oladi
+  let tezroqVaqt = 0;     // "⚡ Tezroq!" yozuvi qancha ko'rinib turadi
+
+  // Mevalar turlari
+  const mevalar = ["olma", "banan", "uzum", "apelsin", "nok", "qulupnay"];
+
+  // Savat ma'lumotlari
+  const savat = { x: 0, y: 0, eni: 90, boyi: 50, tezlik: 7 };
+
+  // Tepadan tushayotgan narsa: meva yoki bomba
+  const narsa = { turi: "olma", x: 0, y: 0, r: 16, tezlik: 3 };
+
+  // Savatdagi mevalar kattaligi
+  const kichikR = 9;
+
+  // O‘tning balandligi
+  const otBoyi = 14;
+
+  // Qaysi strelka bosilib turibdi
+  const bosilgan = { chap: false, ong: false };
+
+  // Har 5 ballda daraja 1 ga oshadi: 0-4 ball → 0, 5-9 → 1, 10-14 → 2 ...
+  function daraja() {
+    return Math.floor(ball / 5);
+  }
+
+  // Yangi narsani tepaga, tasodifiy joyga qo'yish
+  function yangiNarsa() {
+    if (Math.random() < 0.2) {
+      narsa.turi = "bomba";                                    // 5 tadan 1 tasi bomba
+    } else {
+      narsa.turi = mevalar[Math.floor(Math.random() * mevalar.length)]; // tasodifiy meva
+    }
+    narsa.r = narsa.turi === "bomba" ? 18 : 16;
+    narsa.x = narsa.r * 1.5 + Math.random() * (W - narsa.r * 3); // chapdan o'nggacha istalgan joy
+    narsa.y = -narsa.r * 2;                                     // maydon tepasidan sal yuqorida
+
+    // Tezlik: oddiy tezlik + har darajada 0.6 qo'shimcha (eng ko'pi 10 daraja)
+    const qoshimcha = Math.min(daraja(), 10) * 0.6;
+    narsa.tezlik = 2.5 + Math.random() * 1.5 + qoshimcha;
+  }
+
+  // Maydon o'lchamini ekranga moslash
+  function olchamniSozla() {
+    const dpr = window.devicePixelRatio || 1;
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    savat.eni = Math.max(70, W * 0.2);
+    savat.y = H - savat.boyi - otBoyi;
+    if (birinchiMarta) {
+      savat.x = (W - savat.eni) / 2; // o'rtadan boshlanadi
+      yangiNarsa();
+      birinchiMarta = false;
+    }
+    chegaraniTekshir();
+    if (narsa.x > W - narsa.r) narsa.x = W - narsa.r; // ekran kichraysa ham ichkarida qolsin
+  }
+
+  // Savat maydondan chiqib ketmasin
+  function chegaraniTekshir() {
+    if (savat.x < 0) savat.x = 0;
+    if (savat.x > W - savat.eni) savat.x = W - savat.eni;
+  }
+
+  // Klaviatura
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft")  { bosilgan.chap = true; e.preventDefault(); }
+    if (e.key === "ArrowRight") { bosilgan.ong = true;  e.preventDefault(); }
+    if (e.key === "Enter" && oyinTugadi) qaytaBoshla();
+  });
+  document.addEventListener("keyup", (e) => {
+    if (e.key === "ArrowLeft")  bosilgan.chap = false;
+    if (e.key === "ArrowRight") bosilgan.ong = false;
+  });
+
+  // Barmoq (va sichqoncha) bilan surish
+  let ushlangan = false;
+  function surish(e) {
+    if (oyinTugadi) return;
+    const chegara = canvas.getBoundingClientRect();
+    const barmoqX = e.clientX - chegara.left;
+    savat.x = barmoqX - savat.eni / 2; // savat o'rtasi barmoq ostida
+    chegaraniTekshir();
+  }
+  canvas.addEventListener("pointerdown", (e) => { ushlangan = true; surish(e); });
+  window.addEventListener("pointermove", (e) => { if (ushlangan) surish(e); });
+  window.addEventListener("pointerup", () => { ushlangan = false; });
+  window.addEventListener("pointercancel", () => { ushlangan = false; });
+
+  // "Qaytadan" tugmasi
+  qaytadanTugma.addEventListener("click", qaytaBoshla);
+
+  function qaytaBoshla() {
+    ball = 0;
+    jon = 3;
+    savatdagi = [];
+    oyinTugadi = false;
+    portlash = null;
+    qizilChaqnash = 0;
+    tezroqVaqt = 0;
+    bosilgan.chap = false;
+    bosilgan.ong = false;
+    savat.x = (W - savat.eni) / 2;
+    yangiNarsa();
+    tugadiOyna.classList.add("yashirin");
+  }
+
+  function oyinniTugat() {
+    oyinTugadi = true;
+    yakuniyBall.textContent = "Ballingiz: " + ball;
+    tugadiOyna.classList.remove("yashirin");
+  }
+
+  // ---------- MEVALARNI CHIZISH ----------
+
+  // Yordamchi: oq yaltiroq dog'
+  function yaltiroq(x, y, r) {
+    ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+    ctx.beginPath();
+    ctx.arc(x - r / 3, y - r / 3, r / 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Yordamchi: yashil barg
+  function barg(x, y, uzun, en, burchak) {
+    ctx.fillStyle = "#43a047";
+    ctx.beginPath();
+    ctx.ellipse(x, y, uzun, en, burchak, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Yordamchi: jigarrang band
+  function band(x1, y1, x2, y2, qalinlik) {
+    ctx.strokeStyle = "#5d4037";
+    ctx.lineWidth = qalinlik;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
+
+  // 🍎 Olma
+  function olmaChiz(x, y, r) {
+    ctx.fillStyle = "#e53935";
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    yaltiroq(x, y, r);
+    band(x, y - r, x + r / 8, y - r * 1.5, r / 5);
+    barg(x + r / 2, y - r * 1.33, r / 2.3, r / 4, -0.5);
+  }
+
+  // 🍊 Apelsin
+  function apelsinChiz(x, y, r) {
+    ctx.fillStyle = "#fb8c00";
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Po'stidagi mayda nuqtalar
+    ctx.fillStyle = "rgba(230, 81, 0, 0.6)";
+    const nuqtalar = [[0.4, 0.2], [-0.3, 0.4], [0.1, -0.4], [-0.5, -0.1], [0.3, 0.6]];
+    for (const [nx, ny] of nuqtalar) {
+      ctx.beginPath();
+      ctx.arc(x + nx * r, y + ny * r, r / 12, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    yaltiroq(x, y, r);
+    barg(x + r / 3, y - r, r / 2.5, r / 5, -0.4);
+  }
+
+  // 🍌 Banan (yarim oy shaklida)
+  function bananChiz(x, y, r) {
+    ctx.fillStyle = "#fdd835";
+    ctx.beginPath();
+    ctx.arc(x, y - r * 0.6, r * 1.2, Math.PI * 0.15, Math.PI * 0.85);       // pastki chiziq
+    ctx.arc(x, y - r * 1.35, r * 1.2, Math.PI * 0.8, Math.PI * 0.2, true);  // yuqori chiziq
+    ctx.closePath();
+    ctx.fill();
+
+    // Ichki soya
+    ctx.strokeStyle = "#f9a825";
+    ctx.lineWidth = r / 8;
+    ctx.beginPath();
+    ctx.arc(x, y - r * 0.9, r * 1.1, Math.PI * 0.3, Math.PI * 0.7);
+    ctx.stroke();
+
+    // Ikki uchi
+    ctx.fillStyle = "#5d4037";
+    ctx.beginPath();
+    ctx.arc(x - r * 1.03, y - r * 0.22, r / 7, 0, Math.PI * 2);
+    ctx.fill();
+    band(x + r * 1.0, y - r * 0.25, x + r * 1.25, y - r * 0.55, r / 5);
+  }
+
+  // 🍇 Uzum (bir shingil)
+  function uzumChiz(x, y, r) {
+    const g = r * 0.34;
+    const donalar = [
+      [-0.6, -0.4], [0, -0.4], [0.6, -0.4],
+      [-0.3, 0.15], [0.3, 0.15],
+      [0, 0.65]
+    ];
+    for (const [dx, dy] of donalar) {
+      const gx = x + dx * r;
+      const gy = y + dy * r;
+      ctx.fillStyle = "#7b1fa2";
+      ctx.beginPath();
+      ctx.arc(gx, gy, g, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
+      ctx.beginPath();
+      ctx.arc(gx - g / 3, gy - g / 3, g / 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    band(x, y - r * 0.7, x + r * 0.1, y - r * 1.2, r / 6);
+    barg(x + r * 0.45, y - r * 1.05, r / 2.5, r / 5, -0.3);
+  }
+
+  // 🍐 Nok
+  function nokChiz(x, y, r) {
+    ctx.fillStyle = "#c0ca33";
+    ctx.beginPath();
+    ctx.arc(x, y + r * 0.25, r * 0.75, 0, Math.PI * 2); // pastki katta qism
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x, y - r * 0.4, r * 0.45, 0, Math.PI * 2);  // tepadagi kichik qism
+    ctx.fill();
+    yaltiroq(x, y + r * 0.15, r * 0.8);
+    band(x, y - r * 0.8, x + r * 0.12, y - r * 1.25, r / 6);
+    barg(x + r * 0.45, y - r * 1.05, r / 2.6, r / 5, -0.4);
+  }
+
+  // 🍓 Qulupnay
+  function qulupnayChiz(x, y, r) {
+    ctx.fillStyle = "#ff1744";
+    ctx.beginPath();
+    ctx.moveTo(x, y + r);
+    ctx.quadraticCurveTo(x - r * 1.1, y + r * 0.1, x - r * 0.8, y - r * 0.5);
+    ctx.quadraticCurveTo(x, y - r * 0.9, x + r * 0.8, y - r * 0.5);
+    ctx.quadraticCurveTo(x + r * 1.1, y + r * 0.1, x, y + r);
+    ctx.fill();
+
+    // Sariq urug'lar
+    ctx.fillStyle = "#ffeb3b";
+    const urug = [[-0.4, -0.2], [0, -0.25], [0.4, -0.2], [-0.25, 0.2], [0.25, 0.2], [0, 0.55]];
+    for (const [ux, uy] of urug) {
+      ctx.beginPath();
+      ctx.ellipse(x + ux * r, y + uy * r, r / 14, r / 9, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Yashil bargchalar
+    barg(x - r * 0.35, y - r * 0.65, r / 2.5, r / 6, 0.4);
+    barg(x + r * 0.35, y - r * 0.65, r / 2.5, r / 6, -0.4);
+    barg(x, y - r * 0.75, r / 6, r / 3, 0);
+  }
+
+  // Meva nomiga qarab kerakli funksiyani tanlaymiz
+  const mevaChizuvchi = {
+    olma: olmaChiz,
+    banan: bananChiz,
+    uzum: uzumChiz,
+    apelsin: apelsinChiz,
+    nok: nokChiz,
+    qulupnay: qulupnayChiz
+  };
+
+  function mevaChiz(turi, x, y, r) {
+    mevaChizuvchi[turi](x, y, r);
+  }
+
+  // 💣 Bomba
+  function bombaChiz(x, y, r) {
+    // Qora tana
+    ctx.fillStyle = "#222";
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
+    ctx.beginPath();
+    ctx.arc(x - r / 3, y - r / 3, r / 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Qopqog'i
+    ctx.fillStyle = "#555";
+    ctx.fillRect(x - r / 4, y - r - 4, r / 2, 7);
+
+    // Pilik (fitil)
+    ctx.strokeStyle = "#795548";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x, y - r - 4);
+    ctx.quadraticCurveTo(x + r * 0.3, y - r * 1.7, x + r * 0.9, y - r * 1.5);
+    ctx.stroke();
+
+    // Uchqun (har kadrda kattaligi o'zgarib, yonayotgandek ko'rinadi)
+    const uchqun = 4 + Math.random() * 3;
+    ctx.fillStyle = "#ffeb3b";
+    ctx.beginPath();
+    ctx.arc(x + r * 0.9, y - r * 1.5, uchqun, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ff9800";
+    ctx.beginPath();
+    ctx.arc(x + r * 0.9, y - r * 1.5, uchqun / 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // ---------- SAVAT VA EKRAN YOZUVLARI ----------
+
+  // Savatdagi mevalar uyumi (pastdan yuqoriga piramida bo'lib yig'iladi)
+  function uyumniChiz() {
+    const birQatorda = Math.max(1, Math.floor((savat.eni - 16) / (kichikR * 2)));
+    let tartib = 0;   // savatdagi ro'yxatdan nechanchi meva
+    let qator = 0;
+
+    while (tartib < savatdagi.length && qator < 3) {
+      const soni = Math.max(1, birQatorda - qator);       // har qator bittaga kam
+      const qatorEni = soni * kichikR * 2;
+      const boshX = savat.x + (savat.eni - qatorEni) / 2 + kichikR;
+      const y = savat.y + 4 - qator * kichikR * 1.6;
+
+      for (let i = 0; i < soni && tartib < savatdagi.length; i++) {
+        mevaChiz(savatdagi[tartib], boshX + i * kichikR * 2, y, kichikR);
+        tartib++;
+      }
+      qator++;
+    }
+  }
+
+  // Savatni chizish
+  function savatniChiz() {
+    const { x, y, eni, boyi } = savat;
+
+    // Dasta
+    ctx.strokeStyle = "#8b4513";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(x + eni / 2, y + 4, eni / 2 - 10, Math.PI, 0);
+    ctx.stroke();
+
+    // Yig'ilgan mevalar (savat ichida, oldi tomoni ularni yarim yopadi)
+    uyumniChiz();
+
+    // Savat tanasi
+    ctx.fillStyle = "#c68642";
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + eni, y);
+    ctx.lineTo(x + eni - 12, y + boyi);
+    ctx.lineTo(x + 12, y + boyi);
+    ctx.closePath();
+    ctx.fill();
+
+    // To'qilgan chiziqlar
+    ctx.strokeStyle = "#8b5a2b";
+    ctx.lineWidth = 2;
+    for (let i = 1; i <= 2; i++) {
+      const yy = y + (boyi * i) / 3;
+      const ichkari = (12 * i) / 3;
+      ctx.beginPath();
+      ctx.moveTo(x + ichkari, yy);
+      ctx.lineTo(x + eni - ichkari, yy);
+      ctx.stroke();
+    }
+
+    // Yuqori cheti
+    ctx.fillStyle = "#8b4513";
+    ctx.fillRect(x - 4, y - 4, eni + 8, 8);
+  }
+
+  // Jonlar (❤️) va tezlik darajasi — chap tepada
+  function jonlarniChiz() {
+    ctx.font = "24px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    for (let i = 0; i < 3; i++) {
+      ctx.globalAlpha = i < jon ? 1 : 0.2; // yo'qotilgan jon xira ko'rinadi
+      ctx.fillText("❤️", 12 + i * 32, 30);
+    }
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = "#2b2d42";
+    ctx.font = "bold 15px 'Poppins', Arial, sans-serif";
+    ctx.fillText("⚡ Tezlik: " + (daraja() + 1), 14, 62);
+  }
+
+  // Ball — o'ng tepada
+  function ballniChiz() {
+    const matn = "Ball: " + ball;
+    ctx.font = "bold 20px 'Poppins', Arial, sans-serif";
+    const kenglik = ctx.measureText(matn).width + 28;
+    const bx = W - kenglik - 10;
+
+    ctx.fillStyle = "rgba(43, 45, 66, 0.78)";
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(bx, 11, kenglik, 38, 19);
+    else ctx.rect(bx, 11, kenglik, 38);
+    ctx.fill();
+
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(matn, bx + kenglik / 2, 31);
+  }
+
+  // "⚡ Tezroq!" yozuvi — har 5 ballda chiqadi
+  function tezroqniChiz() {
+    if (tezroqVaqt <= 0) return;
+    ctx.globalAlpha = Math.min(1, tezroqVaqt / 20);
+    ctx.fillStyle = "#ff6f00";
+    ctx.font = "800 36px 'Poppins', Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("⚡ Tezroq!", W / 2, H / 2 - 40);
+    ctx.globalAlpha = 1;
+  }
+
+  // Portlash: kattalashib, asta-sekin yo'qoladigan olov va "BUM!" yozuvi
+  function portlashniChiz() {
+    if (!portlash) return;
+    const t = portlash.vaqt / 40;     // 1 dan 0 gacha kamayadi
+    const r = 20 + (1 - t) * 70;      // olov kattalashib boradi
+
+    ctx.globalAlpha = t;
+    ctx.fillStyle = "#ff9800";
+    ctx.beginPath();
+    ctx.arc(portlash.x, portlash.y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ffeb3b";
+    ctx.beginPath();
+    ctx.arc(portlash.x, portlash.y, r * 0.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#d32f2f";
+    ctx.font = "800 32px 'Poppins', Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("BUM!", portlash.x, portlash.y - r * 0.9);
+    ctx.globalAlpha = 1;
+  }
+
+  // ---------- O'YIN MANTIG'I ----------
+
+  // Narsa savatga tushdimi?
+  function tutildimi() {
+    const pastgaYetdi = narsa.y + narsa.r >= savat.y;            // pasti savat chetiga yetdi
+    const ortibKetmadi = narsa.y <= savat.y + savat.boyi / 2;    // hali savatdan o'tib ketmagan
+    const ichida = narsa.x > savat.x && narsa.x < savat.x + savat.eni; // savat eni ichida
+    return pastgaYetdi && ortibKetmadi && ichida;
+  }
+
+  function yangila() {
+    // Savat harakati
+    if (bosilgan.chap) savat.x -= savat.tezlik;
+    if (bosilgan.ong)  savat.x += savat.tezlik;
+    chegaraniTekshir();
+
+    // Narsa pastga tushadi
+    narsa.y += narsa.tezlik;
+
+    if (tutildimi()) {
+      if (narsa.turi === "bomba") {
+        ball = 0;                             // bomba tutildi: savat bo'shaydi
+        savatdagi = [];
+        portlash = { x: savat.x + savat.eni / 2, y: savat.y, vaqt: 40 };
+      } else {
+        ball++;                               // meva tutildi: +1
+        savatdagi.push(narsa.turi);
+        if (ball % 5 === 0) tezroqVaqt = 60;  // har 5 ballda "Tezroq!"
+      }
+      yangiNarsa();
+    } else if (narsa.y + narsa.r >= H - otBoyi) {
+      // Yerga tushdi
+      if (narsa.turi !== "bomba") {
+        jon--;
+        qizilChaqnash = 15;
+        if (jon <= 0) oyinniTugat();
+      }
+      yangiNarsa(); // bomba yerga tushsa hech narsa bo'lmaydi
+    }
+
+    if (portlash) {
+      portlash.vaqt--;
+      if (portlash.vaqt <= 0) portlash = null;
+    }
+    if (qizilChaqnash > 0) qizilChaqnash--;
+    if (tezroqVaqt > 0) tezroqVaqt--;
+  }
+
+  function chiz() {
+    ctx.clearRect(0, 0, W, H);
+
+    // O't
+    ctx.fillStyle = "#4caf50";
+    ctx.fillRect(0, H - otBoyi, W, otBoyi);
+
+    if (!oyinTugadi) {
+      if (narsa.turi === "bomba") bombaChiz(narsa.x, narsa.y, narsa.r);
+      else mevaChiz(narsa.turi, narsa.x, narsa.y, narsa.r);
+    }
+
+    savatniChiz();
+    portlashniChiz();
+
+    // Meva yerga tushganda qisqa qizil chaqnash
+    if (qizilChaqnash > 0) {
+      ctx.fillStyle = "rgba(229, 57, 53, " + (qizilChaqnash / 15) * 0.35 + ")";
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    tezroqniChiz();
+    jonlarniChiz();
+    ballniChiz();
+  }
+
+  // O'yin sikli: har kadrda yangilash + chizish
+  function sikl() {
+    if (!oyinTugadi) yangila();
+    chiz();
+    requestAnimationFrame(sikl);
+  }
+
+  window.addEventListener("resize", olchamniSozla);
+  olchamniSozla();
+  sikl();
+</script>
+</body>
+</html>

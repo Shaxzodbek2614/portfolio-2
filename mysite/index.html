@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Otabek — Shaxsiy Portfolio va Loyihalar</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 50%, #00c9a7 100%);
+      background-attachment: fixed;
+      color: #1e1e2f;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 920px;
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, #ff6a88, #ff9a44);
+      color: #fff;
+      padding: 56px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .hero-text { flex: 1; min-width: 260px; }
+    .hello {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      backdrop-filter: blur(6px);
+    }
+    .hero h1 { font-size: 2.8rem; font-weight: 800; line-height: 1.15; }
+    .hero h1 span { color: #fff3b0; }
+    .hero .subtitle { margin: 12px 0 26px; font-size: 1.05rem; opacity: 0.95; font-weight: 500; }
+
+    .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-btn {
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 999px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+    .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.18); }
+    .hero-btn.primary { background: #fff; color: #ff6a88; }
+    .hero-btn.outline { border: 2px solid #fff; color: #fff; }
+    .hero-btn.quiz {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(106, 17, 203, 0.35);
+    }
+    .hero-btn.game {
+      background: linear-gradient(135deg, #00c9a7, #2575fc);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(0, 201, 167, 0.35);
+    }
+
+    .photo-wrap {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, #fff3b0, #ffffff);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      margin: 0 auto;
+    }
+    .photo {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    section { padding: 40px 36px; }
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      color: #6a11cb;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ===== O'ZIM HAQIMDA ===== */
+    .about p { line-height: 1.8; color: #4b4b60; font-size: 1.02rem; }
+    .tags { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .tag {
+      background: #f1ecff;
+      color: #6a11cb;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid #e5dbff;
+    }
+
+    /* ===== XIZMATLAR ===== */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .service {
+      border-radius: 20px;
+      padding: 24px 20px;
+      color: #fff;
+      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+    .service:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18); }
+    .service .icon { font-size: 2.2rem; }
+    .service h3 { margin: 12px 0 6px; font-size: 1.15rem; font-weight: 700; }
+    .service p  { font-size: 0.92rem; opacity: 0.95; line-height: 1.5; }
+    .s1 { background: linear-gradient(135deg, #6a11cb, #2575fc); }
+    .s2 { background: linear-gradient(135deg, #ff6a88, #ff9a44); }
+    .s3 { background: linear-gradient(135deg, #00c9a7, #2575fc); }
+
+    /* ===== BIZNING LOYIHALARIMIZ ===== */
+    .projects-section { background: #f8f9fe; border-top: 1px solid #edf0f8; border-bottom: 1px solid #edf0f8; }
+    .section-intro {
+      color: #6c7087;
+      margin-top: -12px;
+      margin-bottom: 24px;
+      font-size: 0.98rem;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+    .project {
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #ede8f7;
+    }
+    .project:hover { transform: translateY(-7px); box-shadow: 0 18px 32px rgba(106, 17, 203, 0.16); }
+    .project-top {
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+    }
+    .p1 { background: linear-gradient(135deg, #ff9a3c, #ff5e8a); }
+    .p2 { background: linear-gradient(135deg, #00c9a7, #2575fc); }
+    .p3 { background: linear-gradient(135deg, #6a11cb, #2575fc); }
+
+    .project-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+    .project-body h3 { font-size: 1.2rem; margin-bottom: 8px; color: #1e1e2f; font-weight: 700; }
+    .project-body p { font-size: 0.92rem; color: #5a5d72; line-height: 1.6; flex: 1; }
+    .project-tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 16px 0 20px; }
+    .project-tags span {
+      font-size: 0.78rem;
+      background: #f1ecff;
+      color: #6a11cb;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .project-btn {
+      text-decoration: none;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 20px;
+      border-radius: 999px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .project-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(106, 17, 203, 0.35);
+    }
+    .project-btn.accent {
+      background: linear-gradient(135deg, #00c9a7, #2575fc);
+    }
+    .project-btn.accent:hover {
+      box-shadow: 0 8px 18px rgba(0, 201, 167, 0.4);
+    }
+
+    /* ===== ALOQA ===== */
+    .contact { text-align: center; }
+    .phone { font-size: 1.35rem; font-weight: 700; margin-bottom: 20px; color: #222; }
+    .buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 999px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn:hover { transform: scale(1.06); box-shadow: 0 8px 18px rgba(0,0,0,0.2); }
+    .call     { background: #ff6a88; }
+    .telegram { background: #229ed9; }
+    .whatsapp { background: #25d366; }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      font-size: 0.88rem;
+      color: #8c8ea0;
+      border-top: 1px solid #f0f0f5;
+    }
+
+    /* Telefon uchun */
+    @media (max-width: 640px) {
+      body { padding: 20px 10px; }
+      .hero { padding: 40px 22px; text-align: center; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero-buttons { justify-content: center; }
+      .photo-wrap { width: 170px; height: 170px; order: -1; }
+      section { padding: 32px 20px; }
+      .projects { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+      <div class="hero-text">
+        <span class="hello">👋 Salom, men</span>
+        <h1><span>Otabek</span>man</h1>
+        <p class="subtitle">Talaba · Matematika va fizika ixlosmandi · Usta · Dasturchi</p>
+        <div class="hero-buttons">
+          <a class="hero-btn primary" href="#aloqa">📞 Bog'lanish</a>
+          <a class="hero-btn outline" href="#loyihalar">🚀 Loyihalarimiz</a>
+          <a class="hero-btn quiz" href="../viktarina/index.html">🐾 Viktorina</a>
+          <a class="hero-btn game" href="../kichik-oyin/index.html">🍎 O'yin o'ynash</a>
+        </div>
+      </div>
+
+      <div class="photo-wrap">
+        <img class="photo" src="rasm.jpg" alt="Otabek rasmi">
+      </div>
+    </header>
+
+    <!-- ===== O'ZIM HAQIMDA ===== -->
+    <section class="about">
+      <h2>👤 O'zim haqimda</h2>
+      <p>
+        Salom! Men Otabekman, talabaman. Matematika va fizika fanlarini yaxshi bilaman,
+        qo'lim gul — ustachilik ishlarini bajaraman, shuningdek zamonaviy veb-saytlar va kompyuter dasturlari
+        yaratib bera olaman.
+      </p>
+      <div class="tags">
+        <span class="tag">📐 Matematika</span>
+        <span class="tag">⚛️ Fizika</span>
+        <span class="tag">🛠 Ustachilik</span>
+        <span class="tag">💻 Veb-dasturlash</span>
+        <span class="tag">🎮 Interaktiv o'yinlar</span>
+      </div>
+    </section>
+
+    <!-- ===== XIZMATLAR ===== -->
+    <section>
+      <h2>⚡ Xizmatlarim</h2>
+      <div class="services">
+        <div class="service s1">
+          <div class="icon">📚</div>
+          <h3>Repetitorlik</h3>
+          <p>Matematika va fizika fanlaridan tushunarli va qulay darslar.</p>
+        </div>
+        <div class="service s2">
+          <div class="icon">🔧</div>
+          <h3>Ustachilik</h3>
+          <p>Uy-ro'zg'or buyumlarini sifatli tuzatish va usta ishlari.</p>
+        </div>
+        <div class="service s3">
+          <div class="icon">💻</div>
+          <h3>Dasturlar va Saytlar</h3>
+          <p>Sizning ehtiyojingizga mos zamonaviy veb-sayt va ilovalar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BIZNING LOYIHALARIMIZ ===== -->
+    <section class="projects-section" id="loyihalar">
+      <h2>🚀 Bizning loyihalarimiz</h2>
+      <p class="section-intro">Biz tomonidan yaratilgan interaktiv o'yinlar, viktorinalar va dasturlar bilan tanishing:</p>
+      
+      <div class="projects">
+        <!-- 1. Viktorina -->
+        <div class="project">
+          <div class="project-top p1">🐾</div>
+          <div class="project-body">
+            <h3>Hayvonlar olami — Viktorina</h3>
+            <p>Hayvonlar haqidagi qiziqarli savollar orqali bilimingizni sinab ko'ring. Ball to'plang va natijalarni bilib oling!</p>
+            <div class="project-tags">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+            </div>
+            <a class="project-btn" href="../viktarina/index.html">🎮 Viktorinani boshlash →</a>
+          </div>
+        </div>
+
+        <!-- 2. Mevalarni tut o'yini -->
+        <div class="project">
+          <div class="project-top p2">🍎</div>
+          <div class="project-body">
+            <h3>Mevalarni tut — Mini O‘yin</h3>
+            <p>Savatni harakatlantirib tushayotgan shirin mevalarni tuting, xavfli bombalardan qoching va rekord o'rnating!</p>
+            <div class="project-tags">
+              <span>HTML5 Canvas</span>
+              <span>Game Dev</span>
+              <span>JavaScript</span>
+            </div>
+            <a class="project-btn accent" href="../kichik-oyin/index.html">🕹️ O‘yinni o‘ynash →</a>
+          </div>
+        </div>
+
+        <!-- 3. Kalkulyator ilovasi -->
+        <div class="project">
+          <div class="project-top p3">🧮</div>
+          <div class="project-body">
+            <h3>Kalkulyator ilovasi</h3>
+            <p>Matematik amallar, murakkab formulalar va tenglamalarni tez hamda qulay hisoblaydigan ilova.</p>
+            <div class="project-tags">
+              <span>Python</span>
+              <span>Matematika</span>
+              <span>Algoritmlar</span>
+            </div>
+            <a class="project-btn" href="#aloqa">ℹ️ Ma'lumot olish →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ALOQA ===== -->
+    <section class="contact" id="aloqa">
+      <h2>📬 Bog'lanish</h2>
+      <p class="phone">📞 +998 93 573 31 93</p>
+      <div class="buttons">
+        <a class="btn call" href="tel:+998935733193">📞 Qo'ng'iroq qilish</a>
+        <a class="btn telegram" href="https://t.me/+998935733193" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
+        <a class="btn whatsapp" href="https://wa.me/998935733193" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+      </div>
+    </section>
+
+    <footer>© 2026 Otabek — Barcha huquqlar himoyalangan</footer>
+  </div>
+
+</body>
+</html>

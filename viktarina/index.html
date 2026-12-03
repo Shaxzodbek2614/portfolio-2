@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hayvonlar olami — Viktorina</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 50%, #00c9a7 100%);
+    background-attachment: fixed;
+    color: #1e1e2f;
+  }
+
+  .page-container {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Bosh sahifaga qaytish tugmasi */
+  .top-nav {
+    width: 100%;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  }
+
+  .back-btn:hover {
+    background: #ffffff;
+    color: #6a11cb;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  }
+
+  .karta {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 32px 24px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    color: #6a11cb;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .tavsif {
+    color: #6b6480;
+    margin-bottom: 22px;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .progress-matn {
+    font-weight: 700;
+    color: #2575fc;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+  }
+
+  .progress {
+    height: 10px;
+    background: #f1ecff;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+
+  .progress-ichi {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+  }
+
+  .emoji {
+    font-size: 4.2rem;
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+
+  .savol {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    line-height: 1.45;
+    color: #1e1e2f;
+  }
+
+  .javoblar {
+    display: grid;
+    gap: 12px;
+  }
+
+  .javob {
+    width: 100%;
+    padding: 16px 16px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border: 2px solid #ede8f7;
+    border-radius: 16px;
+    background: #faf9ff;
+    color: #2b2340;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+    text-align: center;
+  }
+
+  .javob:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: #6a11cb;
+    background: #f1ecff;
+    box-shadow: 0 4px 12px rgba(106, 17, 203, 0.12);
+  }
+
+  .javob:disabled { cursor: default; }
+
+  .javob.togri {
+    background: #2ecc71 !important;
+    border-color: #27ae60 !important;
+    color: #fff !important;
+  }
+
+  .javob.notogri {
+    background: #ff4757 !important;
+    border-color: #e63946 !important;
+    color: #fff !important;
+    animation: silkinish 0.4s;
+  }
+
+  @keyframes silkinish {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  .xabar {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    min-height: 1.5em;
+  }
+
+  .xabar.yashil { color: #27ae60; }
+  .xabar.qizil { color: #e63946; }
+
+  .tugma {
+    margin-top: 20px;
+    padding: 14px 32px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(106, 17, 203, 0.35);
+    transition: transform 0.15s, box-shadow 0.2s;
+    font-family: inherit;
+  }
+
+  .tugma:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(106, 17, 203, 0.45); }
+  .tugma:active { transform: scale(0.97); }
+
+  .yashirin { display: none; }
+
+  .natija-emoji { font-size: 5rem; margin-bottom: 12px; }
+
+  .natija-raqam {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #6a11cb;
+    margin: 10px 0;
+  }
+
+  .natija-izoh {
+    font-size: 1.08rem;
+    color: #6b6480;
+    line-height: 1.6;
+  }
+
+  .natija-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .outline-tugma {
+    text-decoration: none;
+    background: #ffffff;
+    color: #6a11cb;
+    border: 2px solid #6a11cb;
+    box-shadow: none;
+    display: inline-flex;
+    align-items: center;
+  }
+  .outline-tugma:hover {
+    background: #6a11cb;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(106, 17, 203, 0.3);
+  }
+
+  @media (max-width: 440px) {
+    .karta { padding: 24px 18px; border-radius: 22px; }
+    h1 { font-size: 1.5rem; }
+    .savol { font-size: 1.15rem; }
+    .javob { font-size: 0.98rem; padding: 14px 12px; }
+    .emoji { font-size: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-container">
+  <!-- Tepada Bosh sahifaga qaytish havolasi -->
+  <nav class="top-nav">
+    <a href="../index.html" class="back-btn">← Bosh sahifaga</a>
+  </nav>
+
+  <div class="karta">
+    <h1>🐾 Hayvonlar olami</h1>
+    <p class="tavsif">Bilimingizni sinab ko‘ring!</p>
+
+    <!-- Viktorina oynasi -->
+    <div id="viktorina">
+      <div class="progress-matn" id="progressMatn">1-savol / 5</div>
+      <div class="progress"><div class="progress-ichi" id="progressIchi"></div></div>
+
+      <div class="emoji" id="emoji">🐘</div>
+      <div class="savol" id="savol">Savol</div>
+
+      <div class="javoblar" id="javoblar"></div>
+
+      <div class="xabar" id="xabar"></div>
+      <button class="tugma yashirin" id="keyingiBtn">Keyingi savol ➜</button>
+    </div>
+
+    <!-- Natija oynasi -->
+    <div id="natija" class="yashirin">
+      <div class="natija-emoji" id="natijaEmoji">🏆</div>
+      <div class="natija-raqam" id="natijaRaqam"></div>
+      <div class="natija-izoh" id="natijaIzoh"></div>
+      <div class="natija-buttons">
+        <button class="tugma" id="qaytaBtn">🔄 Qaytadan o‘ynash</button>
+        <a href="../index.html" class="tugma outline-tugma">🏠 Bosh sahifaga</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const savollar = [
+    {
+      emoji: "🐘",
+      savol: "Quruqlikdagi eng katta hayvon qaysi?",
+      javoblar: ["Afrika fili", "Jirafa", "Begemot", "Karkidon"],
+      togri: "Afrika fili"
+    },
+    {
+      emoji: "🐫",
+      savol: "Qaysi hayvonni “cho‘l kemasi” deb atashadi?",
+      javoblar: ["Ot", "Tuya", "Eshak", "Fil"],
+      togri: "Tuya"
+    },
+    {
+      emoji: "🐆",
+      savol: "Eng tez yuguradigan quruqlik hayvoni qaysi?",
+      javoblar: ["Sher", "Yo‘lbars", "Gepard", "Ohu"],
+      togri: "Gepard"
+    },
+    {
+      emoji: "🌊",
+      savol: "Quyidagilardan qaysi biri sutemizuvchi hayvon?",
+      javoblar: ["Akula", "Timsoh", "Pingvin", "Delfin"],
+      togri: "Delfin"
+    },
+    {
+      emoji: "🐼",
+      savol: "Pandalar asosan nima bilan oziqlanadi?",
+      javoblar: ["Baliq", "Bambuk", "Asal", "Banan"],
+      togri: "Bambuk"
+    }
+  ];
+
+  let joriy = 0;
+  let ball = 0;
+
+  const progressMatn = document.getElementById("progressMatn");
+  const progressIchi = document.getElementById("progressIchi");
+  const emojiEl = document.getElementById("emoji");
+  const savolEl = document.getElementById("savol");
+  const javoblarEl = document.getElementById("javoblar");
+  const xabarEl = document.getElementById("xabar");
+  const keyingiBtn = document.getElementById("keyingiBtn");
+  const viktorinaEl = document.getElementById("viktorina");
+  const natijaEl = document.getElementById("natija");
+
+  // Javob variantlarini aralashtirish
+  function aralashtir(royxat) {
+    const nusxa = [...royxat];
+    for (let i = nusxa.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [nusxa[i], nusxa[j]] = [nusxa[j], nusxa[i]];
+    }
+    return nusxa;
+  }
+
+  function savolniKorsat() {
+    const s = savollar[joriy];
+
+    progressMatn.textContent = `${joriy + 1}-savol / ${savollar.length}`;
+    progressIchi.style.width = `${(joriy / savollar.length) * 100}%`;
+    emojiEl.textContent = s.emoji;
+    savolEl.textContent = s.savol;
+    xabarEl.textContent = "";
+    xabarEl.className = "xabar";
+    keyingiBtn.classList.add("yashirin");
+    javoblarEl.innerHTML = "";
+
+    aralashtir(s.javoblar).forEach(matn => {
+      const btn = document.createElement("button");
+      btn.className = "javob";
+      btn.textContent = matn;
+      btn.addEventListener("click", () => javobTanlandi(btn, matn));
+      javoblarEl.appendChild(btn);
+    });
+  }
+
+  function javobTanlandi(tanlanganBtn, matn) {
+    const s = savollar[joriy];
+    const tugmalar = javoblarEl.querySelectorAll(".javob");
+
+    tugmalar.forEach(btn => {
+      btn.disabled = true;
+      if (btn.textContent === s.togri) btn.classList.add("togri");
+    });
+
+    if (matn === s.togri) {
+      ball++;
+      xabarEl.textContent = "✅ Barakalla! To‘g‘ri javob!";
+      xabarEl.classList.add("yashil");
+    } else {
+      tanlanganBtn.classList.add("notogri");
+      xabarEl.textContent = `❌ Noto‘g‘ri. To‘g‘ri javob: ${s.togri}`;
+      xabarEl.classList.add("qizil");
+    }
+
+    keyingiBtn.textContent =
+      joriy === savollar.length - 1 ? "Natijani ko‘rish 🏁" : "Keyingi savol ➜";
+    keyingiBtn.classList.remove("yashirin");
+  }
+
+  keyingiBtn.addEventListener("click", () => {
+    joriy++;
+    if (joriy < savollar.length) {
+      savolniKorsat();
+    } else {
+      natijaniKorsat();
+    }
+  });
+
+  function natijaniKorsat() {
+    viktorinaEl.classList.add("yashirin");
+    natijaEl.classList.remove("yashirin");
+
+    document.getElementById("natijaRaqam").textContent =
+      `${savollar.length} tadan ${ball} ta to‘g‘ri`;
+
+    let emoji, izoh;
+    if (ball === savollar.length) {
+      emoji = "🏆"; izoh = "Ajoyib! Siz haqiqiy hayvonlar bilimdonisiz!";
+    } else if (ball >= 3) {
+      emoji = "🎉"; izoh = "Juda yaxshi natija! Yana bir oz harakat qiling.";
+    } else if (ball >= 1) {
+      emoji = "🙂"; izoh = "Yomon emas! Qaytadan urinib ko‘ring.";
+    } else {
+      emoji = "🐣"; izoh = "Hechqisi yo‘q, yana bir bor sinab ko‘ring!";
+    }
+    document.getElementById("natijaEmoji").textContent = emoji;
+    document.getElementById("natijaIzoh").textContent = izoh;
+  }
+
+  document.getElementById("qaytaBtn").addEventListener("click", () => {
+    joriy = 0;
+    ball = 0;
+    natijaEl.classList.add("yashirin");
+    viktorinaEl.classList.remove("yashirin");
+    savolniKorsat();
+  });
+
+  savolniKorsat();
+</script>
+
+</body>
+</html>
